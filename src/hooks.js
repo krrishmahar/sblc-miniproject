@@ -3,38 +3,30 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 export function useFirestoreQuery(query) {
   const [docs, setDocs] = useState([]);
 
-  // Store current query in ref
-  const queryRef = useRef(query);
+  // Store the query in state to trigger re-subscription only when it actually changes
+  const [currentQuery, setCurrentQuery] = useState(query);
 
-  // Compare current query with the previous one
   useEffect(() => {
-    // Use Firestore built-in 'isEqual' method
-    // to compare queries
-    if (!queryRef?.curent?.isEqual(query)) {
-      queryRef.current = query;
+    if (query && !query.isEqual(currentQuery)) {
+      setCurrentQuery(query);
     }
-  });
+  }, [query, currentQuery]);
 
-  // Re-run data listener only if query has changed
   useEffect(() => {
-    if (!queryRef.current) {
-      return null;
+    if (!currentQuery) {
+      return;
     }
 
-    // Subscribe to query with onSnapshot
-    const unsubscribe = queryRef.current.onSnapshot(querySnapshot => {
-      // Get all documents from collection - with IDs
+    const unsubscribe = currentQuery.onSnapshot(querySnapshot => {
       const data = querySnapshot.docs.map(doc => ({
         ...doc.data(),
         id: doc.id,
       }));
-      // Update state
       setDocs(data);
     });
 
-    // Detach listener
     return unsubscribe;
-  }, [queryRef]);
+  }, [currentQuery]);
 
   return docs;
 }

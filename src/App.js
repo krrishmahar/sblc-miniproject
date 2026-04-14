@@ -1,13 +1,13 @@
-import React from 'react';
+import React from "react";
 // Firebase deps
-import firebase from 'firebase/app';
-import 'firebase/auth';
-import 'firebase/firestore';
+import firebase from "firebase/app";
+import "firebase/auth";
+import "firebase/firestore";
 // Hooks
-import { useAuthState, useDarkMode } from './hooks';
+import { useAuthState, useDarkMode } from "./hooks";
 // Components
-import Channel from './components/Channel';
-import Loader from './components/Loader';
+import Channel from "./components/Channel";
+import Loader from "./components/Loader";
 
 firebase.initializeApp({
   apiKey: process.env.REACT_APP_API_KEY,
@@ -18,7 +18,7 @@ firebase.initializeApp({
   appId: process.env.REACT_APP_APP_ID,
 });
 
-const MoonIcon = props => (
+const MoonIcon = (props) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 20 20"
@@ -33,7 +33,7 @@ const MoonIcon = props => (
   </svg>
 );
 
-const SunIcon = props => (
+const SunIcon = (props) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 20 20"
@@ -148,7 +148,7 @@ function App() {
     <div className="flex flex-col h-full bg-white dark:bg-coolDark-500 dark:text-white transition-colors">
       <header
         className="flex-shrink-0 flex items-center justify-between px-4 sm:px-8 shadow-md"
-        style={{ height: 'var(--topbar-height)' }}
+        style={{ height: "var(--topbar-height)" }}
       >
         <a href="https://alterclass.io/courses/react">
           <img src={brandLogo} alt="AlterClass" width={150} />
@@ -164,13 +164,13 @@ function App() {
           ) : null}
           <ThemeIcon
             className="h-8 w-8 cursor-pointer"
-            onClick={() => setDarkMode(prev => !prev)}
+            onClick={() => setDarkMode((prev) => !prev)}
           />
         </div>
       </header>
       <main
         className="flex-1"
-        style={{ maxHeight: 'calc(100% - var(--topbar-height))' }}
+        style={{ maxHeight: "calc(100% - var(--topbar-height))" }}
       >
         {renderContent()}
       </main>
